@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Señor Cara de Papa — Las hamburguesas más brutales de La Unión</title>
+<meta name="description" content="Las hamburguesas más brutales de La Unión, Antioquia. Sabores clásicos, ingredientes de verdad.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,700&family=Barlow+Condensed:wght@400;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   CSS VARIABLES
+   ============================================================ */
+:root {
+  --black:      #0A0A0A;
+  --black-soft: #111111;
+  --black-card: #161616;
+  --yellow:     #FFC300;
+  --yellow-hot: #FFD60A;
+  --white:      #FFFFFF;
+  --gray:       #8A8A8A;
+  --gray-light: #C8C8C8;
+  --red:        #E8392A;
+  --green:      #25D366;
+
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body:    'Barlow', sans-serif;
+  --font-cond:    'Barlow Condensed', sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+
+  --shadow-btn:  0 4px 24px rgba(255,195,0,0.45);
+  --shadow-card: 0 8px 40px rgba(0,0,0,0.6);
+
+  --nav-h: 68px;
+}
+
+/* ============================================================
+   RESET
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; width: 100%; height: auto; }
+a   { text-decoration: none; color: inherit; }
+ul  { list-style: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; color: inherit; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--yellow); border-radius: 10px; }
+
+/* ============================================================
+   LOADER
+   ============================================================ */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--black);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  z-index: 9999;
+  transition: opacity .6s ease, visibility .6s ease;
+}
+#loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.loader-logo {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  color: var(--yellow);
+  letter-spacing: .05em; text-align: center;
+  line-height: 1; margin-bottom: 8px;
+}
+.loader-sub {
+  font-family: var(--font-cond);
+  font-size: .85rem; color: var(--gray);
+  letter-spacing: .3em; text-transform: uppercase;
+  margin-bottom: 40px;
+}
+.loader-bar-wrap {
+  width: 180px; height: 3px;
+  background: rgba(255,255,255,.08);
+  border-radius: 10px; overflow: hidden;
+}
+.loader-bar {
+  height: 100%; background: var(--yellow);
+  border-radius: 10px;
+  animation: loadBar 1.6s ease forwards;
+}
+@keyframes loadBar {
+  0%   { width: 0%; }
+  60%  { width: 80%; }
+  100% { width: 100%; }
+}
+
+/* ============================================================
+   NAVBAR  — THE FIX
+   All nav rules are self-contained here. Nothing conflicts.
+   ============================================================ */
+
+/* ── Outer bar ─────────────────────────────────────────────── */
+#navbar {
+  /* Fixed strip across the very top */
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: var(--nav-h);
+
+  /* Single row: logo | (gap) | links | cta | hamburger */
+  display: flex;
+  flex-direction: row;       /* ← explicit: never column */
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 0 20px;
+  background: transparent;
+  transition: background .4s, backdrop-filter .4s, border-color .4s;
+  border-bottom: 1px solid transparent;
+}
+#navbar.scrolled {
+  background: rgba(10,10,10,.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom-color: rgba(255,195,0,.12);
+}
+
+/* ── Logo ──────────────────────────────────────────────────── */
+.nav-logo {
+  display: flex;
+  flex-direction: row;       /* ← explicit: always horizontal */
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+.nav-logo-mark {
+  width: 36px; height: 36px;
+  background: var(--yellow);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 16px rgba(255,195,0,.35);
+}
+.nav-logo-mark svg {
+  width: 18px; height: 18px;
+  stroke: var(--black); fill: none;
+  stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+}
+.nav-logo-text {
+  font-family: var(--font-display);
+  font-size: 1.15rem;          /* fixed size — NOT clamp, NOT vw */
+  color: var(--white);
+  letter-spacing: .03em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.nav-logo-text span { color: var(--yellow); }
+
+/* ── Desktop links (hidden on mobile) ─────────────────────── */
+.nav-links {
+  /* Hidden by default (mobile-first) */
+  display: none;
+  flex-direction: row;
+  align-items: center;
+  gap: 28px;
+  /* Sits in the middle — flex: 1 pushes it to fill space */
+  flex: 1;
+  justify-content: center;
+}
+.nav-links a {
+  font-family: var(--font-cond);
+  font-weight: 700;
+  font-size: .82rem;           /* fixed, not responsive */
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gray-light);
+  white-space: nowrap;
+  transition: color .2s;
+  text-decoration: none;
+}
+.nav-links a:hover { color: var(--yellow); }
+
+/* ── Desktop CTA (hidden on mobile) ───────────────────────── */
+.nav-cta-btn {
+  /* Hidden by default (mobile-first) */
+  display: none;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+
+  background: var(--yellow);
+  color: var(--black);
+  font-family: var(--font-cond);
+  font-weight: 800;
+  font-size: .82rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  border-radius: 50px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none;
+  transition: transform .2s, box-shadow .2s;
+}
+.nav-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-btn);
+}
+.nav-cta-btn svg {
+  width: 15px; height: 15px;
+  stroke: var(--black); fill: none;
+  stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* ── Hamburger button (visible on mobile only) ─────────────── */
+.hamburger-btn {
+  display: flex;              /* visible on mobile */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px; height: 44px;
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  flex-shrink: 0;
+  transition: background .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.hamburger-btn:hover { background: rgba(255,195,0,.12); }
+.hamburger-btn span {
+  display: block;
+  width: 20px; height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: transform .35s cubic-bezier(.16,1,.3,1), opacity .25s;
+  transform-origin: center;
+}
+.hamburger-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger-btn.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── Mobile overlay menu ───────────────────────────────────── */
+/*
+   Key rules:
+   - position: fixed  →  doesn't affect document flow
+   - top: var(--nav-h) →  starts right below the navbar bar
+   - transform: translateY(-110%) by default  →  fully off-screen above
+   - .open  →  translateY(0)  →  slides in
+   - pointer-events: none when hidden  →  can't interact with it
+*/
+.mobile-menu {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0; right: 0;
+  z-index: 999;               /* below navbar (1000) but above everything else */
+
+  background: rgba(10,10,10,.98);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255,195,0,.15);
+
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 20px 24px 32px;
+
+  /* HIDDEN STATE */
+  transform: translateY(-110%);
+  pointer-events: none;
+  visibility: hidden;         /* also prevent focus-trap when closed */
+
+  transition: transform .42s cubic-bezier(.16,1,.3,1),
+              visibility 0s linear .42s;   /* delay visibility until fully gone */
+}
+.mobile-menu.open {
+  transform: translateY(0);
+  pointer-events: auto;
+  visibility: visible;
+  transition: transform .42s cubic-bezier(.16,1,.3,1),
+              visibility 0s linear 0s;     /* immediate on open */
+}
+
+.mobile-menu a {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-cond);
+  font-weight: 800;
+  font-size: 1.45rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--white);
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  transition: color .2s;
+  text-decoration: none;
+}
+.mobile-menu a:last-of-type { border-bottom: none; }
+.mobile-menu a:hover { color: var(--yellow); }
+
+.mobile-menu-cta {
+  margin-top: 20px;
+  justify-content: center !important;
+  background: var(--yellow) !important;
+  color: var(--black) !important;
+  border-radius: 50px;
+  padding: 18px 24px !important;
+  font-size: 1rem !important;
+  gap: 10px;
+  border-bottom: none !important;
+}
+.mobile-menu-cta svg {
+  width: 18px; height: 18px;
+  stroke: var(--black); fill: none;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* ── Desktop overrides ≥ 900px ─────────────────────────────── */
+@media (min-width: 900px) {
+  #navbar { padding: 0 48px; }
+
+  /* Show desktop elements */
+  .nav-links    { display: flex; }
+  .nav-cta-btn  { display: flex; }
+
+  /* Hide mobile-only elements */
+  .hamburger-btn { display: none; }
+  .mobile-menu   { display: none !important; }  /* never on desktop */
+}
+
+/* ============================================================
+   SHARED BUTTONS
+   ============================================================ */
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--yellow); color: var(--black);
+  font-family: var(--font-cond); font-weight: 800;
+  font-size: clamp(.9rem, 3vw, 1rem);
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: 17px 34px; border-radius: 50px; border: none; cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s;
+  box-shadow: var(--shadow-btn);
+  -webkit-tap-highlight-color: transparent;
+  text-decoration: none;
+}
+.btn-primary svg {
+  width: 18px; height: 18px;
+  stroke: var(--black); fill: none;
+  stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.btn-primary:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 8px 32px rgba(255,195,0,.6); background: var(--yellow-hot); }
+
+.btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  background: transparent; color: var(--white);
+  font-family: var(--font-cond); font-weight: 700;
+  font-size: clamp(.9rem, 3vw, 1rem);
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: 15px 34px; border-radius: 50px;
+  border: 2px solid rgba(255,255,255,.25);
+  cursor: pointer; transition: all .2s ease;
+  -webkit-tap-highlight-color: transparent;
+  text-decoration: none;
+}
+.btn-secondary svg {
+  width: 18px; height: 18px;
+  stroke: var(--white); fill: none;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  flex-shrink: 0; transition: stroke .2s;
+}
+.btn-secondary:hover { border-color: var(--yellow); color: var(--yellow); background: rgba(255,195,0,.06); }
+.btn-secondary:hover svg { stroke: var(--yellow); }
+
+@media (max-width: 559px) {
+  .btn-primary, .btn-secondary { width: 100%; max-width: 340px; }
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+#hero {
+  position: relative; min-height: 100svh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  overflow: hidden;
+  padding: calc(var(--nav-h) + 48px) 20px 72px;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 80%, rgba(255,195,0,.07) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(10,10,10,.3) 0%, rgba(10,10,10,.72) 50%, rgba(10,10,10,.96) 100%),
+    url('https://images.unsplash.com/photo-1586816001966-79b736744398?w=1400&q=80') center/cover no-repeat;
+  z-index: 0;
+}
+.hero-noise {
+  position: absolute; inset: 0; opacity: .35; z-index: 1; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center; max-width: 680px; width: 100%;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,195,0,.12); border: 1px solid rgba(255,195,0,.35);
+  color: var(--yellow);
+  font-family: var(--font-cond); font-weight: 700;
+  font-size: .78rem; letter-spacing: .16em; text-transform: uppercase;
+  padding: 8px 18px; border-radius: 50px; margin-bottom: 28px;
+  backdrop-filter: blur(10px);
+  animation: badgePulse 3s ease-in-out infinite;
+}
+.hero-badge svg {
+  width: 14px; height: 14px;
+  stroke: var(--yellow); fill: none;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+@keyframes badgePulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(255,195,0,.3); }
+  50%      { box-shadow: 0 0 0 8px rgba(255,195,0,0); }
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 13vw, 7rem);
+  line-height: .92; letter-spacing: .02em; color: var(--white);
+  margin-bottom: 22px; text-shadow: 0 4px 40px rgba(0,0,0,.5);
+}
+.hero-title .yellow { color: var(--yellow); }
+.hero-subtitle {
+  font-size: clamp(1rem, 3.5vw, 1.2rem); color: var(--gray-light);
+  line-height: 1.65; max-width: 480px; margin: 0 auto 40px;
+}
+.hero-actions {
+  display: flex; flex-direction: column;
+  gap: 14px; align-items: center; margin-bottom: 56px;
+}
+@media (min-width: 560px) { .hero-actions { flex-direction: row; justify-content: center; } }
+.scroll-indicator {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--gray); font-family: var(--font-cond);
+  font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
+  cursor: pointer; user-select: none;
+  animation: scrollBounce 2.5s ease-in-out infinite;
+}
+.scroll-indicator svg {
+  width: 28px; height: 28px;
+  stroke: rgba(255,255,255,.3); fill: none;
+  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+@keyframes scrollBounce {
+  0%,100% { transform: translateY(0); opacity: .6; }
+  50%      { transform: translateY(8px); opacity: 1; }
+}
+
+/* ============================================================
+   SECTION WRAPPER
+   ============================================================ */
+.section-inner { max-width: 1120px; margin: 0 auto; padding: 88px 20px; }
+@media (min-width: 900px) { .section-inner { padding: 112px 48px; } }
+
+.section-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-cond); font-weight: 700;
+  font-size: .74rem; letter-spacing: .26em; text-transform: uppercase;
+  color: var(--yellow); margin-bottom: 16px;
+}
+.section-tag::before { content: ''; width: 24px; height: 2px; background: var(--yellow); border-radius: 2px; }
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 9vw, 5rem);
+  line-height: .95; letter-spacing: .02em; color: var(--white); margin-bottom: 16px;
+}
+.section-title .yellow { color: var(--yellow); }
+.section-subtitle { font-size: clamp(1rem, 3vw, 1.1rem); color: var(--gray); line-height: 1.75; max-width: 560px; }
+
+/* ============================================================
+   BRAND
+   ============================================================ */
+#brand { background: var(--black-soft); position: relative; overflow: hidden; }
+#brand::before {
+  content: ''; position: absolute; top: -120px; right: -120px;
+  width: 480px; height: 480px;
+  background: radial-gradient(circle, rgba(255,195,0,.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+.brand-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 40px; }
+.stat-card {
+  background: var(--black-card); border: 1px solid rgba(255,255,255,.06);
+  border-radius: var(--radius-md); padding: 24px 12px; text-align: center;
+  position: relative; overflow: hidden;
+  transition: border-color .3s, transform .3s;
+}
+.stat-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: var(--yellow); transform: scaleX(0);
+  transition: transform .3s; transform-origin: left;
+}
+.stat-card:hover { border-color: rgba(255,195,0,.3); transform: translateY(-4px); }
+.stat-card:hover::after { transform: scaleX(1); }
+.stat-num { font-family: var(--font-display); font-size: clamp(2rem, 7vw, 3rem); color: var(--yellow); line-height: 1; margin-bottom: 4px; }
+.stat-label { font-family: var(--font-cond); font-size: .72rem; font-weight: 700; color: var(--gray); letter-spacing: .1em; text-transform: uppercase; }
+
+.brand-story {
+  margin-top: 40px; background: var(--black-card);
+  border-radius: var(--radius-lg); padding: 32px;
+  border: 1px solid rgba(255,255,255,.06);
+  position: relative; overflow: hidden;
+}
+.brand-story::before {
+  content: '"'; position: absolute; top: -10px; left: 20px;
+  font-family: var(--font-display); font-size: 8rem;
+  color: var(--yellow); opacity: .07; line-height: 1; pointer-events: none;
+}
+.brand-story p { font-size: clamp(1rem, 3vw, 1.15rem); line-height: 1.8; color: var(--gray-light); position: relative; z-index: 1; }
+.brand-story p strong { color: var(--white); font-weight: 700; }
+.brand-story p .yellow { color: var(--yellow); font-weight: 700; }
+
+.brand-pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 24px; }
+@media (min-width: 600px) { .brand-pillars { grid-template-columns: repeat(3, 1fr); } }
+.pillar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 14px;
+  background: rgba(255,195,0,.06); border: 1px solid rgba(255,195,0,.12);
+  border-radius: var(--radius-sm);
+}
+.pillar svg { width: 16px; height: 16px; stroke: var(--yellow); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.pillar-text { font-family: var(--font-cond); font-weight: 700; font-size: .85rem; letter-spacing: .04em; color: var(--white); }
+
+/* ============================================================
+   MENU
+   ============================================================ */
+#menu { background: var(--black); position: relative; }
+#menu::before {
+  content: 'MENÚ'; position: absolute; top: 40px; left: 50%;
+  transform: translateX(-50%); font-family: var(--font-display);
+  font-size: clamp(6rem, 25vw, 16rem); color: rgba(255,255,255,.018);
+  white-space: nowrap; pointer-events: none; letter-spacing: .1em;
+}
+.menu-header { text-align: center; margin-bottom: 48px; position: relative; z-index: 1; }
+.menu-header .section-subtitle { margin: 12px auto 0; }
+
+.burger-grid { display: grid; grid-template-columns: 1fr; gap: 22px; position: relative; z-index: 1; }
+@media (min-width: 600px) { .burger-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .burger-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.burger-card {
+  background: var(--black-card); border-radius: var(--radius-lg);
+  border: 1px solid rgba(255,255,255,.06); overflow: hidden;
+  transition: transform .35s cubic-bezier(.16,1,.3,1), border-color .3s, box-shadow .35s;
+  display: flex; flex-direction: column;
+}
+.burger-card:hover { transform: translateY(-6px); border-color: rgba(255,195,0,.35); box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 0 30px rgba(255,195,0,.08); }
+
+.burger-img-wrap { position: relative; height: 220px; overflow: hidden; background: #1a1a1a; flex-shrink: 0; }
+.burger-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.burger-card:hover .burger-img-wrap img { transform: scale(1.08); }
+.burger-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(22,22,22,.9) 0%, transparent 60%); }
+
+.burger-badges { position: absolute; top: 14px; left: 14px; display: flex; gap: 6px; flex-wrap: wrap; }
+.badge { font-family: var(--font-cond); font-weight: 800; font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; padding: 5px 10px; border-radius: 50px; backdrop-filter: blur(10px); }
+.badge-hot     { background: rgba(232,57,42,.85); color: var(--white); border: 1px solid rgba(232,57,42,.5); }
+.badge-popular { background: rgba(255,195,0,.92); color: var(--black); }
+.badge-new     { background: rgba(52,199,89,.85); color: var(--white); border: 1px solid rgba(52,199,89,.4); }
+.badge-special { background: rgba(90,80,200,.85); color: var(--white); border: 1px solid rgba(90,80,200,.4); }
+
+.burger-info { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+.burger-name { font-family: var(--font-display); font-size: clamp(1.5rem, 5vw, 1.9rem); letter-spacing: .02em; color: var(--white); margin-bottom: 8px; line-height: 1; }
+.burger-desc { font-size: .9rem; color: var(--gray); line-height: 1.6; margin-bottom: 20px; flex: 1; }
+.burger-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.burger-price-label { font-family: var(--font-cond); font-size: .68rem; color: var(--gray); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 2px; }
+.burger-price { font-family: var(--font-display); font-size: clamp(1.8rem, 6vw, 2.2rem); color: var(--yellow); letter-spacing: .02em; line-height: 1; }
+
+.btn-order {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--yellow); color: var(--black);
+  font-family: var(--font-cond); font-weight: 800; font-size: .78rem;
+  letter-spacing: .1em; text-transform: uppercase;
+  padding: 12px 18px; border-radius: 50px;
+  border: none; cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+  white-space: nowrap; flex-shrink: 0;
+  text-decoration: none;
+}
+.btn-order svg { width: 14px; height: 14px; stroke: var(--black); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.btn-order:hover { transform: scale(1.05); box-shadow: 0 4px 20px rgba(255,195,0,.45); }
+
+/* ============================================================
+   WHY US
+   ============================================================ */
+#why { background: var(--black-soft); position: relative; overflow: hidden; }
+#why::before {
+  content: ''; position: absolute; bottom: -150px; left: -150px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(255,195,0,.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+.why-header { text-align: center; margin-bottom: 48px; }
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px; align-items: stretch;
+}
+.why-card {
+  background: var(--black-card); border: 1px solid rgba(255,255,255,.06);
+  border-radius: var(--radius-lg); padding: 28px 24px;
+  display: flex; flex-direction: column; gap: 16px;
+  position: relative; overflow: hidden;
+  transition: transform .3s, border-color .3s, box-shadow .3s;
+}
+.why-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,195,0,.04) 0%, transparent 60%);
+  opacity: 0; transition: opacity .3s;
+}
+.why-card:hover { transform: translateY(-5px); border-color: rgba(255,195,0,.28); box-shadow: var(--shadow-card); }
+.why-card:hover::before { opacity: 1; }
+.why-icon {
+  width: 52px; height: 52px;
+  background: rgba(255,195,0,.1); border: 1px solid rgba(255,195,0,.2);
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  transition: background .3s, box-shadow .3s;
+}
+.why-icon svg { width: 24px; height: 24px; stroke: var(--yellow); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.why-card:hover .why-icon { background: rgba(255,195,0,.18); box-shadow: 0 0 20px rgba(255,195,0,.2); }
+.why-text h3 { font-family: var(--font-cond); font-weight: 800; font-size: 1.05rem; letter-spacing: .05em; text-transform: uppercase; color: var(--white); margin-bottom: 8px; line-height: 1.2; }
+.why-text p  { font-size: .9rem; color: var(--gray); line-height: 1.65; }
+
+/* ============================================================
+   EXPERIENCE
+   ============================================================ */
+#experience { padding: 0; }
+.exp-bg {
+  position: relative; min-height: 70vh;
+  display: flex; align-items: center; justify-content: center;
+  background:
+    linear-gradient(180deg, var(--black) 0%, rgba(10,10,10,.45) 30%, rgba(10,10,10,.5) 70%, var(--black) 100%),
+    url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400&q=80') center/cover no-repeat;
+  padding: 100px 20px;
+}
+.exp-content { text-align: center; max-width: 640px; position: relative; z-index: 1; }
+.exp-content .section-tag { justify-content: center; }
+.exp-content .section-subtitle { max-width: 100%; margin-bottom: 32px; font-size: clamp(1.05rem, 3.5vw, 1.2rem); color: var(--gray-light); }
+.exp-quote {
+  font-family: var(--font-display); font-size: clamp(1.3rem, 5vw, 2rem);
+  color: var(--yellow); letter-spacing: .03em; line-height: 1.3;
+  margin-bottom: 40px; text-shadow: 0 0 40px rgba(255,195,0,.3);
+}
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+#testimonials { background: var(--black); overflow: hidden; }
+.test-header { text-align: center; margin-bottom: 48px; }
+.testimonials-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+@media (min-width: 600px) { .testimonials-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .testimonials-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.test-card {
+  background: var(--black-card); border: 1px solid rgba(255,255,255,.07);
+  border-radius: var(--radius-lg); padding: 28px;
+  transition: transform .3s, border-color .3s;
+  display: flex; flex-direction: column;
+}
+.test-card:hover { transform: translateY(-4px); border-color: rgba(255,195,0,.2); }
+.test-stars { display: flex; gap: 4px; margin-bottom: 16px; }
+.test-stars svg { width: 15px; height: 15px; fill: var(--yellow); }
+.test-quote { font-size: clamp(.9rem, 3vw, 1rem); color: var(--gray-light); line-height: 1.75; margin-bottom: 20px; font-style: italic; flex: 1; }
+.test-author { display: flex; align-items: center; gap: 12px; }
+.test-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255,195,0,.12); border: 2px solid rgba(255,195,0,.25);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.test-avatar svg { width: 20px; height: 20px; stroke: var(--yellow); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.test-name { font-family: var(--font-cond); font-weight: 700; font-size: .95rem; letter-spacing: .04em; color: var(--white); }
+.test-location { font-size: .76rem; color: var(--gray); margin-top: 2px; }
+
+/* ============================================================
+   FINAL CTA
+   ============================================================ */
+#cta-final {
+  background: var(--yellow); padding: 100px 20px;
+  text-align: center; position: relative; overflow: hidden;
+}
+.cta-deco { position: absolute; opacity: .06; pointer-events: none; }
+.cta-deco.top-right { top: -20px; right: -20px; width: 280px; height: 280px; }
+.cta-deco.bot-left  { bottom: -20px; left: -20px; width: 220px; height: 220px; }
+.cta-deco svg { width: 100%; height: 100%; stroke: var(--black); fill: none; stroke-width: 1; }
+.cta-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+.cta-final-title { font-family: var(--font-display); font-size: clamp(2.2rem, 9vw, 4.5rem); line-height: .95; color: var(--black); margin-bottom: 18px; letter-spacing: .02em; }
+.cta-final-sub { font-size: clamp(1rem, 3vw, 1.15rem); color: rgba(10,10,10,.65); margin-bottom: 40px; line-height: 1.55; }
+.cta-buttons { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+@media (min-width: 560px) { .cta-buttons { flex-direction: row; justify-content: center; } }
+
+.btn-dark {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--black); color: var(--white);
+  font-family: var(--font-cond); font-weight: 800; font-size: 1rem;
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: 17px 32px; border-radius: 50px;
+  transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 4px 24px rgba(0,0,0,.25); white-space: nowrap;
+  text-decoration: none;
+}
+.btn-dark svg { width: 18px; height: 18px; stroke: var(--white); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.btn-dark:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,.45); }
+
+.btn-outline-dark {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  background: transparent; color: var(--black);
+  font-family: var(--font-cond); font-weight: 800; font-size: 1rem;
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: 15px 32px; border-radius: 50px;
+  border: 2.5px solid rgba(10,10,10,.35);
+  transition: all .2s; white-space: nowrap;
+  text-decoration: none;
+}
+.btn-outline-dark svg { width: 18px; height: 18px; stroke: var(--black); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.btn-outline-dark:hover { background: rgba(10,10,10,.1); border-color: var(--black); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer { background: #050505; padding: 72px 20px 32px; border-top: 1px solid rgba(255,255,255,.05); }
+.footer-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 48px; }
+@media (min-width: 720px) { .footer-grid { grid-template-columns: 2fr 1.5fr 1fr; } }
+
+.footer-brand-name { font-family: var(--font-display); font-size: 2rem; color: var(--yellow); letter-spacing: .03em; line-height: 1; margin-bottom: 10px; }
+.footer-brand-desc { font-size: .9rem; color: var(--gray); line-height: 1.65; margin-bottom: 24px; }
+.footer-socials { display: flex; gap: 10px; }
+.social-btn {
+  width: 42px; height: 42px;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background .2s, border-color .2s, transform .2s;
+  text-decoration: none;
+}
+.social-btn svg { width: 18px; height: 18px; stroke: var(--gray-light); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke .2s; }
+.social-btn:hover { background: rgba(255,195,0,.12); border-color: rgba(255,195,0,.3); transform: translateY(-2px); }
+.social-btn:hover svg { stroke: var(--yellow); }
+
+.footer-col-title { font-family: var(--font-cond); font-weight: 800; font-size: .72rem; letter-spacing: .26em; text-transform: uppercase; color: var(--yellow); margin-bottom: 20px; }
+.footer-info-item { display: flex; gap: 12px; margin-bottom: 14px; align-items: flex-start; }
+.footer-info-icon { flex-shrink: 0; margin-top: 1px; }
+.footer-info-icon svg { width: 16px; height: 16px; stroke: var(--yellow); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.footer-info-text { font-size: .9rem; color: var(--gray); line-height: 1.6; }
+.footer-info-text a { color: var(--gray-light); transition: color .2s; text-decoration: none; }
+.footer-info-text a:hover { color: var(--yellow); }
+
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { font-size: .9rem; color: var(--gray); display: flex; align-items: center; gap: 8px; transition: color .2s; text-decoration: none; }
+.footer-links a svg { width: 12px; height: 12px; stroke: var(--yellow); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.footer-links a:hover { color: var(--white); }
+
+.footer-bottom {
+  max-width: 1120px; margin: 56px auto 0; padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,.05);
+  display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center;
+}
+@media (min-width: 720px) { .footer-bottom { flex-direction: row; justify-content: space-between; text-align: left; } }
+.footer-copy { font-size: .76rem; color: rgba(255,255,255,.2); }
+
+/* ============================================================
+   FLOATING WHATSAPP
+   ============================================================ */
+.floating-wa { position: fixed; bottom: 28px; right: 20px; z-index: 900; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.floating-wa-btn {
+  width: 58px; height: 58px; background: var(--green); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(37,211,102,.45); cursor: pointer;
+  transition: transform .25s, box-shadow .25s;
+  animation: waPulse 3s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+  text-decoration: none;
+}
+.floating-wa-btn svg { width: 28px; height: 28px; stroke: white; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.floating-wa-btn:hover { transform: scale(1.12); box-shadow: 0 6px 30px rgba(37,211,102,.6); }
+@keyframes waPulse {
+  0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,.45), 0 0 0 0 rgba(37,211,102,.4); }
+  50%      { box-shadow: 0 4px 20px rgba(37,211,102,.45), 0 0 0 12px rgba(37,211,102,0); }
+}
+.floating-wa-label {
+  background: rgba(10,10,10,.92); backdrop-filter: blur(10px);
+  border: 1px solid rgba(37,211,102,.25); color: white;
+  font-family: var(--font-cond); font-weight: 700; font-size: .76rem; letter-spacing: .06em;
+  padding: 6px 14px; border-radius: 50px; white-space: nowrap;
+  opacity: 0; transform: translateX(10px);
+  transition: opacity .3s, transform .3s; pointer-events: none;
+}
+.floating-wa:hover .floating-wa-label,
+.floating-wa.show-label .floating-wa-label { opacity: 1; transform: translateX(0); }
+
+/* ============================================================
+   REVEAL ANIMATIONS
+   ============================================================ */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: .1s; }
+.reveal-delay-2 { transition-delay: .2s; }
+.reveal-delay-3 { transition-delay: .3s; }
+.reveal-delay-4 { transition-delay: .4s; }
+</style>
+</head>
+<body>
+
+<!-- ─── LOADER ─────────────────────────────────────────── -->
+<div id="loader">
+  <div class="loader-logo">Señor Cara<br>de Papa</div>
+  <div class="loader-sub">La Unión · Antioquia</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+<!-- ─── NAVBAR ─────────────────────────────────────────── -->
+<!--
+  Structure: one fixed horizontal bar
+    [logo]  [nav-links (desktop only)]  [nav-cta-btn (desktop only)]  [hamburger (mobile only)]
+  On mobile: nav-links and nav-cta-btn are display:none.
+  On desktop: hamburger is display:none.
+  Mobile menu is a SEPARATE fixed element that slides in/out.
+-->
+<nav id="navbar">
+
+  <a href="#hero" class="nav-logo" aria-label="Inicio">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </div>
+    <div class="nav-logo-text">Señor <span>Cara de Papa</span></div>
+  </a>
+
+  <ul class="nav-links" role="list">
+    <li><a href="#brand">Nosotros</a></li>
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#why">Por qué elegirnos</a></li>
+    <li><a href="#testimonials">Reseñas</a></li>
+  </ul>
+
+  <a href="https://wa.me/573000000000?text=Hola,%20quiero%20pedir" target="_blank" rel="noopener" class="nav-cta-btn">
+    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    Pedir ahora
+  </a>
+
+  <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+
+</nav>
+
+<!-- Mobile overlay — separate from navbar, sits below it -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+  <a href="#brand">Nosotros</a>
+  <a href="#menu">Menú</a>
+  <a href="#why">Por qué elegirnos</a>
+  <a href="#testimonials">Reseñas</a>
+  <a href="https://wa.me/573000000000?text=Hola,%20quiero%20pedir" target="_blank" rel="noopener" class="mobile-menu-cta">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Pedir por WhatsApp
+  </a>
+</div>
+
+<!-- ─── HERO ───────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-noise" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="hero-badge reveal">
+      <svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 002.5 2.5z"/></svg>
+      Favoritas de La Unión
+    </div>
+    <h1 class="hero-title reveal reveal-delay-1">
+      Las hamburguesas<br><span class="yellow">más brutales</span><br>de La Unión
+    </h1>
+    <p class="hero-subtitle reveal reveal-delay-2">
+      Sabores clásicos, ingredientes brutales y una experiencia que te hará volver.
+    </p>
+    <div class="hero-actions reveal reveal-delay-3">
+      <a href="https://wa.me/573000000000?text=Hola,%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" class="btn-primary">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Pedir por WhatsApp
+      </a>
+      <a href="#menu" class="btn-secondary reveal reveal-delay-4">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        Ver menú
+      </a>
+    </div>
+    <div class="scroll-indicator" onclick="document.getElementById('brand').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12l4 4 4-4"/></svg>
+      Descubrir
+    </div>
+  </div>
+</section>
+
+<!-- ─── BRAND ──────────────────────────────────────────── -->
+<section id="brand">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Nuestra historia</div>
+      <h2 class="section-title">Una burger <span class="yellow">brutal</span><br>para gente real</h2>
+    </div>
+    <div class="brand-stats reveal reveal-delay-1">
+      <div class="stat-card"><div class="stat-num">100%</div><div class="stat-label">Artesanal</div></div>
+      <div class="stat-card"><div class="stat-num">6+</div><div class="stat-label">Burgers</div></div>
+      <div class="stat-card"><div class="stat-num">N°1</div><div class="stat-label">En La Unión</div></div>
+    </div>
+    <div class="brand-story reveal reveal-delay-2">
+      <p><strong>Señor Cara de Papa</strong> nació en el corazón de <span class="yellow">La Unión, Antioquia</span> con una misión simple: hacer la hamburguesa más brutal del pueblo. Nada de cadenas, nada de fórmulas. Solo <strong>carne jugosa, ingredientes de verdad y amor artesanal</strong> en cada bocado.</p>
+      <br>
+      <p>Aquí no hay trucos. Cada burger está hecha con las manos, con los mejores ingredientes del mercado local y con una <span class="yellow">receta clásica</span> que ya tiene enamorada a toda La Unión. Somos el lugar al que la gente regresa porque una vez que pruebas, <strong>no hay vuelta atrás.</strong></p>
+      <div class="brand-pillars">
+        <div class="pillar"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg><span class="pillar-text">Carne fresca</span></div>
+        <div class="pillar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg><span class="pillar-text">Hecho a mano</span></div>
+        <div class="pillar"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span class="pillar-text">Atención rápida</span></div>
+        <div class="pillar"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="pillar-text">Sabor barrial</span></div>
+        <div class="pillar"><svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 002.5 2.5z"/></svg><span class="pillar-text">Receta brutal</span></div>
+        <div class="pillar"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="pillar-text">100% pasión</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MENU ───────────────────────────────────────────── -->
+<section id="menu">
+  <div class="section-inner">
+    <div class="menu-header reveal">
+      <div class="section-tag">Lo que hacemos</div>
+      <h2 class="section-title">Nuestro <span class="yellow">Menú</span></h2>
+      <p class="section-subtitle">Cada burger es una obra maestra. Elige la tuya.</p>
+    </div>
+    <div class="burger-grid">
+
+      <article class="burger-card reveal">
+        <div class="burger-img-wrap">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80" alt="Hamburguesa Clásica" loading="lazy">
+          <div class="burger-img-overlay"></div>
+          <div class="burger-badges"><span class="badge badge-popular">Favorita</span></div>
+        </div>
+        <div class="burger-info">
+          <div class="burger-name">La Clásica</div>
+          <p class="burger-desc">Una hamburguesa clásica, sencilla y brutalmente deliciosa. La base de todo lo bueno.</p>
+          <div class="burger-footer">
+            <div><div class="burger-price-label">Desde</div><div class="burger-price">$10</div></div>
+            <a href="https://wa.me/573000000000?text=Quiero%20pedir%20una%20Clásica" target="_blank" rel="noopener" class="btn-order"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Pedir</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="burger-card reveal reveal-delay-1">
+        <div class="burger-img-wrap">
+          <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=600&q=80" alt="Hamburguesa Doble" loading="lazy">
+          <div class="burger-img-overlay"></div>
+          <div class="burger-badges"><span class="badge badge-hot">Brutal</span><span class="badge badge-popular">Top ventas</span></div>
+        </div>
+        <div class="burger-info">
+          <div class="burger-name">La Doble</div>
+          <p class="burger-desc">Doble carne, doble queso y el doble de satisfacción. Para los que no se conforman con poco.</p>
+          <div class="burger-footer">
+            <div><div class="burger-price-label">Desde</div><div class="burger-price">$22</div></div>
+            <a href="https://wa.me/573000000000?text=Quiero%20pedir%20una%20Doble" target="_blank" rel="noopener" class="btn-order"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Pedir</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="burger-card reveal reveal-delay-2">
+        <div class="burger-img-wrap">
+          <img src="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=600&q=80" alt="Hamburguesa Grande" loading="lazy">
+          <div class="burger-img-overlay"></div>
+          <div class="burger-badges"><span class="badge badge-hot">Mega</span></div>
+        </div>
+        <div class="burger-info">
+          <div class="burger-name">La Grande</div>
+          <p class="burger-desc">Para los que llegan con hambre de verdad. Sin miedo y con toda la actitud.</p>
+          <div class="burger-footer">
+            <div><div class="burger-price-label">Desde</div><div class="burger-price">$20</div></div>
+            <a href="https://wa.me/573000000000?text=Quiero%20pedir%20una%20Grande" target="_blank" rel="noopener" class="btn-order"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Pedir</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="burger-card reveal">
+        <div class="burger-img-wrap">
+          <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=600&q=80" alt="Hamburguesa Paisa" loading="lazy">
+          <div class="burger-img-overlay"></div>
+          <div class="burger-badges"><span class="badge badge-special">Paisa</span></div>
+        </div>
+        <div class="burger-info">
+          <div class="burger-name">La Paisa</div>
+          <p class="burger-desc">Una mezcla poderosa con el sabor tradicional que representa lo mejor de Antioquia.</p>
+          <div class="burger-footer">
+            <div><div class="burger-price-label">Desde</div><div class="burger-price">$22</div></div>
+            <a href="https://wa.me/573000000000?text=Quiero%20pedir%20una%20Paisa" target="_blank" rel="noopener" class="btn-order"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Pedir</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="burger-card reveal reveal-delay-1">
+        <div class="burger-img-wrap">
+          <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=600&q=80" alt="Hamburguesa Mixta" loading="lazy">
+          <div class="burger-img-overlay"></div>
+          <div class="burger-badges"><span class="badge badge-hot">Imperdible</span><span class="badge badge-new">Especial</span></div>
+        </div>
+        <div class="burger-info">
+          <div class="burger-name">La Mixta</div>
+          <p class="burger-desc">La combinación perfecta para los amantes de los sabores intensos. Un nivel diferente.</p>
+          <div class="burger-footer">
+            <div><div class="burger-price-label">Desde</div><div class="burger-price">$25</div></div>
+            <a href="https://wa.me/573000000000?text=Quiero%20pedir%20una%20Mixta" target="_blank" rel="noopener" class="btn-order"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Pedir</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="burger-card reveal reveal-delay-2">
+        <div class="burger-img-wrap">
+          <img src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?w=600&q=80" alt="Hamburguesa de Pollo" loading="lazy">
+          <div class="burger-img-overlay"></div>
+          <div class="burger-badges"><span class="badge badge-new">Pollo</span></div>
+        </div>
+        <div class="burger-info">
+          <div class="burger-name">La de Pollo</div>
+          <p class="burger-desc">Pollo jugoso, crocante y lleno de sabor. Porque las burgers de pollo también pueden ser brutales.</p>
+          <div class="burger-footer">
+            <div><div class="burger-price-label">Desde</div><div class="burger-price">$20</div></div>
+            <a href="https://wa.me/573000000000?text=Quiero%20pedir%20una%20de%20Pollo" target="_blank" rel="noopener" class="btn-order"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Pedir</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHY US ──────────────────────────────────────────── -->
+<section id="why">
+  <div class="section-inner">
+    <div class="why-header reveal">
+      <div class="section-tag">La diferencia</div>
+      <h2 class="section-title">¿Por qué <span class="yellow">Señor</span><br>Cara de Papa?</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="why-text"><h3>Ingredientes frescos</h3><p>Seleccionamos los mejores ingredientes del mercado local para que cada burger sea memorable e irrepetible.</p></div>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+        <div class="why-text"><h3>Carne jugosa</h3><p>Nuestra carne está sazonada y cocinada al punto exacto. Jugosa por dentro, perfectamente dorada por fuera.</p></div>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></div>
+        <div class="why-text"><h3>Sabor artesanal</h3><p>Cada hamburguesa se hace a mano con amor y dedicación. Nada de producción en serie, nada de fórmulas genéricas.</p></div>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <div class="why-text"><h3>Atención rápida</h3><p>Tu tiempo vale. Preparamos tu pedido rápido sin comprometer ni un gramo de calidad en el proceso.</p></div>
+      </div>
+      <div class="why-card reveal reveal-delay-4">
+        <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div class="why-text"><h3>Ambiente brutal</h3><p>Un vibe único, caliente y auténtico. El lugar favorito de La Unión para reunirse con los parceros y disfrutar.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EXPERIENCE ─────────────────────────────────────── -->
+<section id="experience">
+  <div class="exp-bg">
+    <div class="exp-content reveal">
+      <div class="section-tag">La experiencia</div>
+      <h2 class="section-title">Más que una<br><span class="yellow">hamburguesa.</span><br>Un momento.</h2>
+      <p class="section-subtitle exp-content .section-subtitle">Hay noches en las que el antojo llega sin avisar. Se junta la gente, se siente el olor de la carne a la plancha, el queso derritiéndose… y en ese instante sabes que estás exactamente donde debes estar.</p>
+      <p class="exp-quote">"Una mordida y entiendes todo."</p>
+      <a href="https://wa.me/573000000000?text=Quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" class="btn-primary">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Pedir ahora
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ───────────────────────────────────── -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div class="test-header reveal">
+      <div class="section-tag">Lo que dicen</div>
+      <h2 class="section-title">La gente de<br><span class="yellow">La Unión habla</span></h2>
+    </div>
+    <div class="testimonials-grid">
+
+      <div class="test-card reveal">
+        <div class="test-stars"><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <p class="test-quote">"Nunca pensé que en La Unión podría comer una hamburguesa tan buena. La Doble es adictiva, ya la he pedido tres veces esta semana."</p>
+        <div class="test-author"><div class="test-avatar"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div><div class="test-name">Juan Camilo R.</div><div class="test-location">La Unión, Antioquia</div></div></div>
+      </div>
+
+      <div class="test-card reveal reveal-delay-1">
+        <div class="test-stars"><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <p class="test-quote">"La Paisa me recordó a la comida de mi abuela pero en versión hamburguesa. Una cosa seria. Se los recomiendo a todos mis amigos del pueblo."</p>
+        <div class="test-author"><div class="test-avatar"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div><div class="test-name">Valentina M.</div><div class="test-location">La Unión, Antioquia</div></div></div>
+      </div>
+
+      <div class="test-card reveal reveal-delay-2">
+        <div class="test-stars"><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <p class="test-quote">"Pedimos para toda la familia un viernes por la noche y quedamos sin palabras. El servicio por WhatsApp es rapidísimo. Ya somos clientes fijos."</p>
+        <div class="test-author"><div class="test-avatar"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div><div><div class="test-name">Familia López</div><div class="test-location">La Unión, Antioquia</div></div></div>
+      </div>
+
+      <div class="test-card reveal">
+        <div class="test-stars"><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <p class="test-quote">"Vine de Medellín de visita y fue lo primero que me recomendaron. La Mixta es de otro nivel. Ahora entiendo por qué toda la gente habla de este lugar."</p>
+        <div class="test-author"><div class="test-avatar"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div><div class="test-name">Sebastián A.</div><div class="test-location">Medellín, Antioquia</div></div></div>
+      </div>
+
+      <div class="test-card reveal reveal-delay-1">
+        <div class="test-stars"><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <p class="test-quote">"La de pollo no tiene comparación. Crocante, jugosa y con ese sabor que no encuentras en ningún otro lado. Señor Cara de Papa es otro nivel."</p>
+        <div class="test-author"><div class="test-avatar"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div><div class="test-name">Daniela P.</div><div class="test-location">La Unión, Antioquia</div></div></div>
+      </div>
+
+      <div class="test-card reveal reveal-delay-2">
+        <div class="test-stars"><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="#FFC300"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <p class="test-quote">"Rápidos, sabrosos y con una actitud brutal. El empaque, el servicio, el sabor: todo está al nivel. El mejor lugar para comer en el pueblo, sin duda."</p>
+        <div class="test-author"><div class="test-avatar"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div><div class="test-name">Andrés H.</div><div class="test-location">La Unión, Antioquia</div></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── FINAL CTA ──────────────────────────────────────── -->
+<section id="cta-final">
+  <div class="cta-deco top-right" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="40"/></svg></div>
+  <div class="cta-deco bot-left"  aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="55"/></svg></div>
+  <div class="cta-inner reveal">
+    <h2 class="cta-final-title">¿Listo para la hamburguesa que todos recomiendan?</h2>
+    <p class="cta-final-sub">Un solo pedido y entenderás por qué somos los favoritos de La Unión. Te lo garantizamos.</p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/573000000000?text=Hola,%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" class="btn-dark">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Pedir por WhatsApp
+      </a>
+      <a href="https://instagram.com/senorcaradepapa" target="_blank" rel="noopener" class="btn-outline-dark">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        Ver en Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────────── -->
+<footer>
+  <div class="footer-grid">
+    <div class="reveal">
+      <div class="footer-brand-name">Señor Cara<br>de Papa</div>
+      <p class="footer-brand-desc">Las hamburguesas más brutales de La Unión, Antioquia. Hechas con amor, servidas con actitud.</p>
+      <div class="footer-socials">
+        <a href="https://wa.me/573000000000" target="_blank" rel="noopener" class="social-btn" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+        <a href="https://instagram.com/senorcaradepapa" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="https://facebook.com/senorcaradepapa" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="https://tiktok.com/@senorcaradepapa" target="_blank" rel="noopener" class="social-btn" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg></a>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="footer-col-title">Información</div>
+      <div class="footer-info-item"><span class="footer-info-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="footer-info-text">La Unión, Antioquia, Colombia</span></div>
+      <div class="footer-info-item"><span class="footer-info-icon"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span><span class="footer-info-text"><a href="https://wa.me/573000000000">+57 300 000 0000</a></span></div>
+      <div class="footer-info-item"><span class="footer-info-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><div class="footer-info-text">Lun – Jue: 12pm – 10pm<br>Vie – Sáb: 12pm – 12am<br>Dom: 12pm – 9pm</div></div>
+      <div class="footer-info-item"><span class="footer-info-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></span><span class="footer-info-text"><a href="https://instagram.com/senorcaradepapa">@senorcaradepapa</a></span></div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="footer-col-title">Menú</div>
+      <nav class="footer-links" aria-label="Links del menú">
+        <a href="#menu"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>La Clásica</a>
+        <a href="#menu"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>La Doble</a>
+        <a href="#menu"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>La Grande</a>
+        <a href="#menu"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>La Paisa</a>
+        <a href="#menu"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>La Mixta</a>
+        <a href="#menu"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>La de Pollo</a>
+      </nav>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Señor Cara de Papa · La Unión, Antioquia · Todos los derechos reservados</p>
+    <p class="footer-copy">Hecho con pasión por las burgers</p>
+  </div>
+</footer>
+
+<!-- ─── FLOATING WHATSAPP ──────────────────────────────── -->
+<div class="floating-wa" id="floatingWa">
+  <div class="floating-wa-label">¡Haz tu pedido ya!</div>
+  <a href="https://wa.me/573000000000?text=Hola,%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" class="floating-wa-btn" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<!-- ─── JAVASCRIPT ─────────────────────────────────────── -->
+<script>
+/* ── Loader ── */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+    // Trigger hero reveals after load
+    document.querySelectorAll('#hero .reveal').forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), i * 130);
+    });
+  }, 1800);
+});
+
+/* ── Navbar scroll class ── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+/* ── Mobile menu toggle ── */
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+const mobileMenu   = document.getElementById('mobileMenu');
+let menuOpen = false;
+
+function setMenu(open) {
+  menuOpen = open;
+  hamburgerBtn.classList.toggle('open', open);
+  mobileMenu.classList.toggle('open', open);
+  hamburgerBtn.setAttribute('aria-expanded', String(open));
+  // Prevent body scroll when menu is open
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+
+hamburgerBtn.addEventListener('click', () => setMenu(!menuOpen));
+
+// Close when any link inside the menu is clicked
+mobileMenu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => setMenu(false));
+});
+
+// Close when clicking outside (on the page behind)
+document.addEventListener('click', (e) => {
+  if (menuOpen && !mobileMenu.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+    setMenu(false);
+  }
+});
+
+// Close if resized to desktop width
+window.addEventListener('resize', () => {
+  if (window.innerWidth >= 900 && menuOpen) setMenu(false);
+}, { passive: true });
+
+/* ── Scroll reveal (IntersectionObserver) ── */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+
+// Observe everything except hero (hero is triggered by loader callback)
+document.querySelectorAll('.reveal').forEach(el => {
+  if (!el.closest('#hero')) io.observe(el);
+});
+
+/* ── Floating WhatsApp label ── */
+const floatingWa = document.getElementById('floatingWa');
+function showWaLabel() {
+  floatingWa.classList.add('show-label');
+  setTimeout(() => floatingWa.classList.remove('show-label'), 3200);
+}
+setTimeout(showWaLabel, 4500);
+setInterval(showWaLabel, 14000);
+
+/* ── Smooth scroll for all anchor links ── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      window.scrollTo({
+        top: target.getBoundingClientRect().top + window.scrollY - 68,
+        behavior: 'smooth'
+      });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
